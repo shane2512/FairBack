@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { ComputeBudgetProgram, Keypair, SystemProgram, Transaction, TransactionInstruction } from '@solana/web3.js';
+import { safeWalletChanges } from '../lib/wallet-changes.ts';
+
+const seller = Keypair.generate().publicKey, recipient = Keypair.generate().publicKey;
+const original = new Transaction({ feePayer: seller, recentBlockhash: Keypair.generate().publicKey.toBase58() }).add(SystemProgram.transfer({ fromPubkey: seller, toPubkey: recipient, lamports: 1000 }));
+const copy = () => Transaction.from(original.serialize({ requireAllSignatures: false, verifySignatures: false }));
+const safe = copy();
+safe.add(ComputeBudgetProgram.setComputeUnitLimit({ units: 200000 }), ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1000 }));
+assert.equal(safeWalletChanges(copy(), safe), true);
+const changedAmount = copy(); changedAmount.instructions[0].data[4] ^= 1;
+assert.equal(safeWalletChanges(copy(), changedAmount), false);
+const changedBlockhash = copy(); changedBlockhash.recentBlockhash = Keypair.generate().publicKey.toBase58();
+assert.equal(safeWalletChanges(copy(), changedBlockhash), false);
+const extraTransfer = copy(); extraTransfer.add(SystemProgram.transfer({ fromPubkey: seller, toPubkey: recipient, lamports: 1 }));
+assert.equal(safeWalletChanges(copy(), extraTransfer), false);
+const unsupported = copy(); unsupported.add(new TransactionInstruction({ programId: ComputeBudgetProgram.programId, keys: [], data: Buffer.from([1, 0, 0, 0, 0]) }));
+assert.equal(safeWalletChanges(copy(), unsupported), false);
+const duplicate = copy(); duplicate.add(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1 }), ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 2 }));
+assert.equal(safeWalletChanges(copy(), duplicate), false);
+console.log('PASS: only bounded compute-budget additions preserve the prepared refund');
