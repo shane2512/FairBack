@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.wallets/
+.env
+.env.*
+!.env.example

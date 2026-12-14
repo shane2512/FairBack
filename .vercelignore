@@ -1,0 +1,7 @@
+.env
+.env.*
+.wallets/
+.git/
+.next/
+node_modules/
+*.tsbuildinfo
