@@ -1,0 +1,91 @@
+{
+  "blockTime": 1797253414,
+  "meta": {
+    "computeUnitsConsumed": 150,
+    "costUnits": 1481,
+    "err": {
+      "InstructionError": [
+        0,
+        {
+          "Custom": 1
+        }
+      ]
+    },
+    "fee": 5000,
+    "innerInstructions": [],
+    "logMessages": [
+      "Program 11111111111111111111111111111111 invoke [1]",
+      "Transfer: insufficient lamports 9998984998, need 100000000000",
+      "Program 11111111111111111111111111111111 failed: custom program error: 0x1"
+    ],
+    "postBalances": [
+      9998984998,
+      1000002,
+      1
+    ],
+    "postTokenBalances": [],
+    "preBalances": [
+      9998989998,
+      1000002,
+      1
+    ],
+    "preTokenBalances": [],
+    "rewards": [],
+    "status": {
+      "Err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1
+          }
+        ]
+      }
+    }
+  },
+  "slot": 532990558,
+  "transaction": {
+    "message": {
+      "accountKeys": [
+        {
+          "pubkey": "HW8oQaRYQdkaWUBSacsbXiKC6aE5HtRWbg6rsFiGoSzp",
+          "signer": true,
+          "source": "transaction",
+          "writable": true
+        },
+        {
+          "pubkey": "2gDQynnKyaTnZM82ULe6GbJMgcA4JuDAMdpZ7cbqQp5z",
+          "signer": false,
+          "source": "transaction",
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "source": "transaction",
+          "writable": false
+        }
+      ],
+      "instructions": [
+        {
+          "parsed": {
+            "info": {
+              "destination": "2gDQynnKyaTnZM82ULe6GbJMgcA4JuDAMdpZ7cbqQp5z",
+              "lamports": 100000000000,
+              "source": "HW8oQaRYQdkaWUBSacsbXiKC6aE5HtRWbg6rsFiGoSzp"
+            },
+            "type": "transfer"
+          },
+          "program": "system",
+          "programId": "11111111111111111111111111111111",
+          "stackHeight": 1
+        }
+      ],
+      "recentBlockhash": "EwWuQRW6Hg8V8AyfpRtRmjERW5hSt2Kxi9cwA73ntCrE"
+    },
+    "signatures": [
+      "2dF4e46gRBRjcdtkvr8sXSEavc7UkY1cnQVdSw2N43k488Xjd1GTBnummrYjnL1WSgv8oQ8UzMuaVLpArxaswLDp"
+    ]
+  },
+  "transactionIndex": 9,
+  "version": "legacy"
+}

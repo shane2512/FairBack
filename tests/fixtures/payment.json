@@ -1,0 +1,76 @@
+{
+  "blockTime": 1797252765,
+  "meta": {
+    "computeUnitsConsumed": 150,
+    "costUnits": 1481,
+    "err": null,
+    "fee": 5000,
+    "innerInstructions": [],
+    "logMessages": [
+      "Program 11111111111111111111111111111111 invoke [1]",
+      "Program 11111111111111111111111111111111 success"
+    ],
+    "postBalances": [
+      9998995000,
+      1000000,
+      1
+    ],
+    "postTokenBalances": [],
+    "preBalances": [
+      10000000000,
+      0,
+      1
+    ],
+    "preTokenBalances": [],
+    "rewards": [],
+    "status": {
+      "Ok": null
+    }
+  },
+  "slot": 532987865,
+  "transaction": {
+    "message": {
+      "accountKeys": [
+        {
+          "pubkey": "HW8oQaRYQdkaWUBSacsbXiKC6aE5HtRWbg6rsFiGoSzp",
+          "signer": true,
+          "source": "transaction",
+          "writable": true
+        },
+        {
+          "pubkey": "2gDQynnKyaTnZM82ULe6GbJMgcA4JuDAMdpZ7cbqQp5z",
+          "signer": false,
+          "source": "transaction",
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "source": "transaction",
+          "writable": false
+        }
+      ],
+      "instructions": [
+        {
+          "parsed": {
+            "info": {
+              "destination": "2gDQynnKyaTnZM82ULe6GbJMgcA4JuDAMdpZ7cbqQp5z",
+              "lamports": 1000000,
+              "source": "HW8oQaRYQdkaWUBSacsbXiKC6aE5HtRWbg6rsFiGoSzp"
+            },
+            "type": "transfer"
+          },
+          "program": "system",
+          "programId": "11111111111111111111111111111111",
+          "stackHeight": 1
+        }
+      ],
+      "recentBlockhash": "HJDh5KL99bwY6RAkEqXKYzMR2RQ3KHYs7wnqAEFuGhoG"
+    },
+    "signatures": [
+      "2CA5qwvbJGyMrRHMyipApYnyraEbTyiqj18eBDsx8tuUbLAAmLHgUgbMCQ8yHpcxoz4vF6UPG6Roqb1ihJBN4PS6"
+    ]
+  },
+  "transactionIndex": 7,
+  "version": "legacy"
+}
