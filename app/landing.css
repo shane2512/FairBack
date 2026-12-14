@@ -212,14 +212,11 @@
   align-content: center;
 }
 .person {
-  clip-path: polygon(0 0, 100% 0, 100% 40%, 84% 40%, 84% 100%, 0 100%);
   position: sticky;
-  top: 20vh;
-  width: 15vh;
+  top: 19svh;
+  width: 100%;
+  height: 62svh;
   justify-self: center;
-  height: 58vh;
-  background: url(/shop.webp) 18.6% center/auto 100% no-repeat;
-  margin-top: 5vw;
 }
 .panels {
   display: flex;
@@ -379,14 +376,22 @@
     grid-template-columns: 1fr;
   }
   .story {
-    display: block;
-  }
-  .person {
-    display: none;
+    grid-template-columns: 51% 49%;
+    gap: 0;
   }
   .question {
-    height: auto;
-    padding: 36px 0;
+    height: 62svh;
+  }
+  .question h2 {
+    font-size: clamp(26px, 7.6vw, 40px);
+  }
+  .question p {
+    font-size: 15px;
+    margin-bottom: 12px !important;
+  }
+  .person {
+    width: 110%;
+    max-width: none;
   }
   .panels {
     flex-direction: column;
@@ -429,6 +434,16 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .person [data-cue] {
+    display: none;
+  }
+  .question {
+    height: auto;
+    padding: 40px 0;
+  }
+  .person {
+    height: min(55svh, 100%);
+  }
   .stepsMask {
     display: none;
   }

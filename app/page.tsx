@@ -4,6 +4,7 @@ import { Brand, Connect, Notice, example } from './shared';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import Shopkeeper from './Shopkeeper';
 import './landing.css';
 
 const steps = [
@@ -56,19 +57,6 @@ export default function Landing() {
             else setChapter((c) => (c.endsWith(el.id) ? '' : c));
           },
         }),
-      );
-      gsap.fromTo(
-        '.person',
-        { y: 20 },
-        {
-          y: -20,
-          scrollTrigger: {
-            trigger: '.story',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        },
       );
       gsap.from('.end .brand', {
         opacity: 0,
@@ -157,7 +145,7 @@ export default function Landing() {
                 </div>
               ))}
             </div>
-            <div className="person" aria-hidden="true" />
+            <Shopkeeper />
           </div>
           <div className="center reveal">
             <h2>
