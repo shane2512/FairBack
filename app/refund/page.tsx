@@ -6,6 +6,7 @@ import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { Transaction } from '@solana/web3.js';
 import { Buffer } from 'buffer';
 import bs58 from 'bs58';
+import QRCode from 'qrcode';
 
 type Quote = {
   payment: { lamports: string; payer: string; blockTime: number };
@@ -46,6 +47,9 @@ function Flow() {
   const [choosing, showChoices] = useState(false);
   const [signature, setSignature] = useState('');
   const [seller, setSeller] = useState('');
+  const [receiveOpen, setReceiveOpen] = useState(false);
+  const [qr, setQr] = useState('');
+  const [copyStatus, setCopyStatus] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [quote, setQuote] = useState<Quote | null>(null);
@@ -70,6 +74,15 @@ function Flow() {
     setQuote(null);
     setPrepared(null);
   }, [publicKey]);
+  useEffect(() => {
+    if (!seller || !receiveOpen) return;
+    let active = true;
+    QRCode.toDataURL(seller, { width: 240, margin: 4 }).then(
+      (url) => { if (active) setQr(url); },
+      () => { if (active) setQr(''); },
+    );
+    return () => { active = false; };
+  }, [seller, receiveOpen]);
   useEffect(() => {
     const id = setInterval(() => setClock(Date.now()), 1000);
     return () => clearInterval(id);
@@ -264,6 +277,25 @@ function Flow() {
                   }}
                 />
               </label>
+              {seller && (
+                <div className="receive">
+                  <button type="button" className="link" aria-expanded={receiveOpen} onClick={() => setReceiveOpen(!receiveOpen)}>
+                    Ask payer to pay
+                  </button>
+                  {receiveOpen && (
+                    <div className="receiveDetails">
+                      <p>Scan to pay this address with SOL on Solana Devnet.</p>
+                      {qr && <img src={qr} width={240} height={240} alt="QR code for the receiving wallet address" />}
+                      <p className="address">{seller}</p>
+                      <button type="button" className="pill secondary" onClick={async () => {
+                        try { await navigator.clipboard.writeText(seller); setCopyStatus('Address copied.'); }
+                        catch { setCopyStatus('Could not copy. Select the address above to copy it.'); }
+                      }}>Copy address</button>
+                      <div role="status">{copyStatus}</div>
+                    </div>
+                  )}
+                </div>
+              )}
               <button className="pill" disabled={busy || !seller}>
                 {busy ? 'Checking…' : 'Check payment'}
               </button>

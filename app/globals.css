@@ -269,6 +269,16 @@ input:is([type='checkbox'], [type='radio']) {
   display: inline-block;
   margin: 16px;
 }
+.receive .link {
+  margin: 0 0 24px;
+}
+.receiveDetails {
+  margin-bottom: 24px;
+}
+.receiveDetails img {
+  max-width: 100%;
+  border-radius: 12px;
+}
 .status:not(:empty) {
   margin-top: 16px;
   color: var(--sun);
