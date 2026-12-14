@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { PublicKey } from '@solana/web3.js';
+import { findRefund, isRefundMemo } from '../lib/duplicates.ts';
+
+const tx = JSON.parse(readFileSync(new URL('./fixtures/refund.json', import.meta.url)));
+for (const key of tx.transaction.message.accountKeys) key.pubkey = new PublicKey(key.pubkey);
+for (const instruction of tx.transaction.message.instructions) instruction.programId = new PublicKey(instruction.programId);
+const seller = new PublicKey('2gDQynnKyaTnZM82ULe6GbJMgcA4JuDAMdpZ7cbqQp5z');
+const original = '2CA5qwvbJGyMrRHMyipApYnyraEbTyiqj18eBDsx8tuUbLAAmLHgUgbMCQ8yHpcxoz4vF6UPG6Roqb1ihJBN4PS6';
+assert.equal(isRefundMemo(tx, seller, original), true);
+assert.equal(isRefundMemo(tx, seller, original + '1'), false);
+tx.transaction.message.accountKeys.find(key => key.pubkey.equals(seller)).signer = false;
+assert.equal(isRefundMemo(tx, seller, original), false);
+await assert.rejects(findRefund({ getSignaturesForAddress: async () => [] }, seller, original, 1), /missing from seller history/);
+let reads = 0;
+const noMemo = { getSignaturesForAddress: async (_address, options) => options.before ? [] : [{ signature: 'other', blockTime: 2, err: null, memo: null }, { signature: original, blockTime: 1, err: null, memo: null }], getParsedTransaction: async () => { reads++; throw new Error('Unexpected read'); } };
+assert.equal(await findRefund(noMemo, seller, original, 1), null);
+assert.equal(reads, 0);
+console.log('PASS: real refund memo matches only the original signature and a seller-signed transaction');
+console.log('PASS: incomplete seller history fails closed');
+console.log('PASS: no-memo entries need no transaction read');
