@@ -22,8 +22,8 @@ font_path = (
 )
 
 
-def face(weight):
-    f = TTFont(font_path)
+def face(weight, path=font_path):
+    f = TTFont(path)
     instantiateVariableFont(f, {"wght": weight}, inplace=True)
     f.flavor = None
     data = BytesIO()
@@ -32,6 +32,7 @@ def face(weight):
 
 
 bold, regular = face(670), face(480)
+rupee = face(670, str(font_path).replace("-latin-", "-latin-ext-"))
 ink = 0xFF0C1621
 sun = 0xFFF6F092
 sky = 0xFFA5BDD8
@@ -79,12 +80,14 @@ def text(st, x, y, size, col=cream, weight=bold, align=0, tracking=None):
         if tracking is not None
         else (-0.037 if weight == bold else -0.014) * size
     )
-    widths = [ft.measureText(ch) + gap for ch in st]
+    currency = s.Font(rupee, size)
+    fonts = [currency if ch == "₹" else ft for ch in st]
+    widths = [font.measureText(ch) + gap for font, ch in zip(fonts, st)]
     width = sum(widths) - gap
     u = x - width * align
     assert 0 <= u and u + width <= 1920, (st, u, width)
-    for ch, w in zip(st, widths):
-        g.drawString(ch, u, y, ft, paint(col))
+    for ch, w, font in zip(st, widths, fonts):
+        g.drawString(ch, u, y, font, paint(col))
         u += w
 
 
@@ -158,10 +161,18 @@ def rule(x, y, X, Y, col):
         line(X - 16, Y + 16 * d, X, Y, col, 5)
 
 
+def ticket(x, y, w, h, split, fill, bg):
+    box(x, y, w, h, 30, fill)
+    for side in (x, x + w):
+        dot(side, y + split, 13, bg)
+    for i in range(26, w - 28, 19):
+        line(x + i, y + split, x + i + 9, y + split, ink, 2, 0.48)
+
+
 def poster():
     g.clear(ink)
-    waves(837, 144, sky)
-    brand(148, 144, 1.3, cream)
+    waves(1050, 98, sky)
+    brand(139, 113, 1.22, cream)
     # The cutout keeps the cashier and shopper in the same frame.
     x, y, r = 1458, 527, 395
     for i in range(3):
@@ -187,136 +198,107 @@ def poster():
     dot(1611, 433, 260, sun)
     image(root / "public/shop.webp", 308, 169, 2070)
     g.restore()
-    text("Paid in crypto,", 94, 418, 134)
-    text("returned fairly.", 94, 560, 134, sun)
-    text("Compare both refunds before you sign.", 101, 669, 46, sky, regular)
-    for i, (name, label) in enumerate([("sol", "Same tokens"), ("usdc", "Same value")]):
-        x = 102 + i * 438
-        box(x, 749, 408, 114, 57, cream)
-        symbol(name, x + 65, 806, 70 if i == 0 else 60)
-        text(label, x + 121, 821, 43, ink)
-    text("SOLANA DEVNET", 106, 994, 28, sky, regular, 0, 3)
-    dot(392, 983, 4, sun)
-    text("Price data by CoinGecko", 434, 994, 32, cream, regular)
+    text("Paid in crypto,", 88, 336, 136)
+    text("returned fairly.", 88, 475, 136, sun)
+    text("Example: You paid ₹1,000. SOL falls 30%.", 98, 586, 46, cream, regular)
+    for i, (name, label, amount, fill) in enumerate([
+        ("sol", "Same tokens", "₹700", sky),
+        ("usdc", "Same value", "₹1,000", sun),
+    ]):
+        x = 98 + i * 449
+        ticket(x, 644, 420, 244, 91, fill, ink)
+        dot(x + 60, 690, 32, cream)
+        symbol(name, x + 60, 690, 52 if i == 0 else 47)
+        text(label, x + 115, 705, 43, ink)
+        text(amount, x + 210, 846, 97, ink, bold, 0.5)
+    text("SOLANA DEVNET", 100, 996, 29, sky, regular, 0, 3)
+    dot(403, 985, 5, sun)
+    text("Price data by CoinGecko", 436, 996, 33, cream, regular)
     save("poster")
 
 
 def flow():
     g.clear(cream)
     heading("USER FLOW", "From payment to refund.", ink)
-    # Both choices lead back to a single wallet approval.
-    for y in [457, 819]:
-        for a, b in [(627, 761), (1119, 1293)]:
+    # The two routes start and end at the same junctions.
+    for y in (452, 817):
+        for a, b, start, end in [(576, 701, 634, y), (1182, 1344, y, 634)]:
             p = s.Path()
-            p.moveTo(a, 632 if a == 627 else y)
-            p.cubicTo(
-                a + 75,
-                632 if a == 627 else y,
-                b - 75,
-                y if a == 627 else 632,
-                b,
-                y if a == 627 else 632,
-            )
+            p.moveTo(a, start)
+            p.cubicTo(a + 80, start, b - 80, end, b, end)
             g.drawPath(p, paint(blue, 1, 5))
-        rule(761, y, 789, y, blue)
-    rule(1293, 632, 1321, 632, blue)
-    for x in [91, 1333]:
-        box(x, 344, 496, 575, 41, ink)
-        line(x + 44, 618, x + 450, 618, sky, 2, 0.4)
-    line(587, 632, 627, 632, blue, 5)
-    for i, (title, body) in enumerate(
-        [
-            ("Connect", ["Use the shop wallet", "that received the SOL."]),
-            ("Verify", ["Paste the signature.", "Check who paid and when."]),
-            ("Sign", ["Review the amount and", "fees in your wallet."]),
-            ("Share", ["Send the receipt with", "both Explorer links."]),
-        ]
-    ):
-        x = 134 if i < 2 else 1376
-        y = 429 + 276 * (i % 2)
-        dot(x + 36, y, 35, sun)
-        text(str([1, 2, 4, 5][i]), x + 36, y + 14, 39, ink, bold, 0.5)
-        text(title, x + 96, y + 20, 61)
-        for j, st in enumerate(body):
-            text(st, x, y + 101 + 48 * j, 37, cream, regular)
-    for j, (label, asset, desc) in enumerate(
-        [
-            ("Same value", "USDC", "Original INR value"),
-            ("Same tokens", "SOL", "Original SOL amount"),
-        ]
-    ):
-        y = 336 + 362 * j
-        box(801, y, 318, 242, 34, [sun, sky][j])
-        text(label, 960, y + 58, 40, ink, bold, 0.5)
-        text(asset, 960, y + 151, 86, ink, bold, 0.5)
-        text(desc, 960, y + 208, 29, ink, regular, 0.5)
-    dot(846, 638, 30, ink)
-    text("3", 846, 650, 34, sun, bold, 0.5)
-    text("Choose one", 893, 652, 41, ink)
-    text(
-        "The refund always goes back to the original payer.",
-        960,
-        1020,
-        43,
-        ink,
-        regular,
-        0.5,
-    )
+        rule(701, y, 722, y, blue)
+    rule(1344, 634, 1365, 634, blue)
+    for x in (90, 1380):
+        box(x, 340, 450, 588, 36, ink)
+        line(x + 36, 634, x + 414, 634, sky, 2, 0.4)
+        dot(x + 225, 634, 32, slate)
+        line(x + 225, 619, x + 225, 649, sun, 4)
+        for d in (-12, 12):
+            line(x + 225 + d, 637, x + 225, 649, sun, 4)
+    line(540, 634, 576, 634, blue, 5)
+    for i, (title, first, second) in enumerate([
+        ("Connect", "Use the wallet that", "received the SOL."),
+        ("Verify", "Paste the signature.", "Check who paid."),
+        ("Sign", "Review the amount", "and network fees."),
+        ("Share", "Send the receipt with", "both Explorer links."),
+    ]):
+        x = 126 if i < 2 else 1416
+        y = 424 + 310 * (i % 2)
+        dot(x + 35, y, 35, sun)
+        text(str([1, 2, 4, 5][i]), x + 35, y + 14, 39, ink, bold, 0.5)
+        text(title, x + 92, y + 20, 59)
+        text(first, x, y + 99, 39, cream, regular)
+        text(second, x, y + 150, 39, cream, regular)
+    for i, (label, asset, logo, desc) in enumerate([
+        ("Same value", "USDC", "usdc", "Original INR value"),
+        ("Same tokens", "SOL", "sol", "Original SOL amount"),
+    ]):
+        y = 328 + 365 * i
+        ticket(738, y, 444, 248, 84, [sun, sky][i], cream)
+        text(label, 960, y + 58, 45, ink, bold, 0.5)
+        x = 838 + 30 * i
+        dot(x, y + 145, 41, cream)
+        symbol(logo, x, y + 145, 63 + 9 * i)
+        text(asset, x + 61, y + 171, 73, ink)
+        text(desc, 960, y + 225, 35, ink, regular, 0.5)
+    dot(830, 634, 34, ink)
+    text("3", 830, 648, 39, sun, bold, 0.5)
+    text("Choose one", 888, 650, 45, ink)
+    mark(508, 1008, 24, ink)
+    text("The refund goes to the original payer.", 556, 1024, 46, ink)
     save("user-flow")
 
 
 def stack():
     g.clear(ink)
+    waves(264, 75, blue)
     heading("TECH STACK", "What powers FairBack", cream)
-    groups = [
-        (
-            "Payments",
-            "and pricing",
-            [
-                ("sol", "Solana", "Devnet ledger"),
-                ("cg-doc", "CoinGecko", "Market prices"),
-                ("usdc", "USDC", "INR equivalent"),
-            ],
-        ),
-        (
-            "App and",
-            "runtime",
-            [
-                ("nextjs-icon", "Next.js", "App Router"),
-                ("react", "React", "Wallet UI"),
-                ("nodejs-icon", "Node.js", "Server runtime"),
-            ],
-        ),
-        (
-            "Language",
-            "and styling",
-            [
-                ("typescript", "TypeScript", "Shared types"),
-                ("tailwindcss-icon", "Tailwind CSS", "Interface styles"),
-            ],
-        ),
-    ]
-    for i, (label, second, items) in enumerate(groups):
-        y = 354 + 223 * i
-        fill = [sun, sky, paper][i]
-        box(89, y, 1742, 201, 34, cream)
-        box(89, y, 369, 201, 34, fill)
-        box(414, y, 44, 201, 0, fill)
-        text(label, 130, y + 92, 46, ink)
-        text(second, 130, y + 143, 46, ink)
-        w = 1373 / len(items)
-        for j, (name, tech, role) in enumerate(items):
-            x = 458 + w * j
-            if j:
-                line(x, y + 42, x, y + 159, blue, 2, 0.3)
-            symbol(
-                name,
-                x + 91,
-                y + 100,
-                91 if name in ["cg-doc", "usdc", "typescript"] else 111,
-            )
-            text(tech, x + 175, y + 95, 47, ink)
-            text(role, x + 175, y + 145, 35, blue, regular)
+    for i, (name, tech, role, fill) in enumerate([
+        ("sol", "Solana", "Devnet transactions", sky),
+        ("cg-doc", "CoinGecko", "Past and current prices", sun),
+        ("usdc", "USDC", "Original value refunds", paper),
+    ]):
+        x = 90 + 586 * i
+        ticket(x, 350, 568, 286, 172, fill, ink)
+        dot(x + 95, 436, 61, cream)
+        symbol(name, x + 95, 436, 105 if i == 0 else 91)
+        text(tech, x + 185, 458, 66, ink)
+        text(role, x + 284, 593, 41, ink, regular, 0.5)
+    box(90, 662, 1740, 340, 32, cream)
+    for i, (name, tech, role) in enumerate([
+        ("nextjs-icon", "Next.js", "App Router"),
+        ("react", "React", "Wallet UI"),
+        ("nodejs-icon", "Node.js", "Server runtime"),
+        ("typescript", "TypeScript", "Shared types"),
+        ("tailwindcss-icon", "Tailwind CSS", "Interface styles"),
+    ]):
+        x = 264 + 348 * i
+        if i:
+            line(x - 174, 714, x - 174, 950, blue, 2, 0.3)
+        symbol(name, x, 771, 107 if i == 3 else 127)
+        text(tech, x, 898, 48, ink, bold, 0.5)
+        text(role, x, 951, 36, blue, regular, 0.5)
     save("tech-stack")
 
 

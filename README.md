@@ -1,6 +1,6 @@
 # FairBack
 
-[![FairBack. Paid in crypto, returned fairly. Compare SOL and USDC refunds before signing.](docs/images/poster.png)](https://fairback.shinc.tech/)
+[![FairBack. Paid in crypto, returned fairly. If SOL falls 30% after a ₹1,000 sale, the original SOL is worth ₹700. The USDC option matches the original ₹1,000.](docs/images/poster.png)](https://fairback.shinc.tech/)
 
 **[Try the app](https://fairback.shinc.tech/) · [Open a real receipt](https://fairback.shinc.tech/r/S1ijw4uHtqpnywVKhAL2UVDzQFZZX6kDXzUgsZmcK6Gv6fKbzPmg37Wr4wGLh834rWi99u2uNff3pn3V2cUTsEo) · [Run locally](#getting-started)**
 
