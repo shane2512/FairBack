@@ -1,1 +1,362 @@
-@import "tailwindcss";
+﻿@import 'tailwindcss';
+@import '@fontsource-variable/inter-tight/index.css';
+@import '@fontsource-variable/inter/index.css';
+@import 'lenis/dist/lenis.css';
+:root {
+  --ink: #0c1621;
+  --cream: #f9f9f9;
+  --sun: #f6f092;
+  --blue: #536c89;
+  --sky: #a5bdd8;
+  --sage: #e4e7d9;
+}
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font:
+    400 18px/1.4 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+h1,
+h2,
+h3,
+.brand,
+.figure {
+  font-family: 'Inter Tight Variable', sans-serif;
+  letter-spacing: -0.048em;
+  line-height: 1.04;
+  font-weight: 650;
+  text-wrap: balance;
+}
+h1,
+h2 {
+  font-size: clamp(40px, 5vw, 80px);
+}
+h3 {
+  font-size: 32px;
+}
+button,
+a {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+  box-shadow: 0 0 0 5px #5278ad;
+}
+button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16em;
+  font-size: 40px;
+  font-weight: 430;
+}
+.brand svg {
+  width: 1em;
+}
+header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 2.5vw;
+  gap: 12px;
+}
+.pill,
+.walletRow,
+.field {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  padding: 0 32px;
+  min-height: 64px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 550;
+  transition:
+    background 0.35s,
+    transform 0.35s;
+}
+.pill:hover:enabled,
+a.pill:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+.walletRow,
+.field,
+.secondary {
+  background: var(--blue);
+  color: white;
+}
+.walletRow,
+.field {
+  width: 100%;
+  justify-content: start;
+  gap: 14px;
+}
+.walletRow:hover,
+.secondary:hover:enabled {
+  background: var(--sky);
+  color: var(--ink);
+}
+.notice {
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-align: center;
+  padding: 16px;
+}
+.notice a,
+.address,
+.link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.address {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 16px;
+}
+dialog {
+  margin: auto;
+  width: min(480px, 92vw);
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: white;
+  max-height: 92dvh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #030a12a8;
+  backdrop-filter: blur(7px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog h2 {
+  font-size: 36px;
+  padding-right: 32px;
+}
+dialog > * + * {
+  margin-top: 16px;
+}
+dialog .notice {
+  padding: 8px 0 0;
+}
+.close {
+  position: absolute;
+  right: 14px;
+  top: 18px;
+  font-size: 32px;
+  width: 44px;
+}
+@media (max-width: 720px) {
+  body {
+    font-size: 16px;
+  }
+  header {
+    padding: 16px;
+  }
+  .brand {
+    font-size: 27px;
+  }
+  .pill,
+  .field,
+  .walletRow {
+    min-height: 54px;
+    padding: 0 20px;
+  }
+  header .pill {
+    font-size: 14px;
+    min-height: 46px;
+    padding: 0 15px;
+  }
+  dialog {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.flow {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.flow form {
+  width: min(84.6%, 1200px);
+  margin: auto;
+  padding: 48px 0;
+  overflow-wrap: anywhere;
+}
+.flow form p,
+.field,
+.values,
+.choices {
+  margin: 24px 0;
+}
+.field::placeholder {
+  color: white;
+  opacity: 0.93;
+}
+.two,
+.choices,
+.values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5vw;
+  align-items: center;
+}
+.values strong {
+  display: block;
+  font-size: 26px;
+}
+.amount {
+  justify-self: center;
+  background: var(--sage);
+  color: var(--ink);
+  padding: 15% 6%;
+  border-radius: 50%;
+  font-size: clamp(38px, 5vw, 74px);
+  text-align: center;
+  max-width: 100%;
+}
+.amount small {
+  display: block;
+  font:
+    500 18px 'Inter Variable',
+    sans-serif;
+  letter-spacing: normal;
+}
+.choices {
+  gap: 16px;
+  align-items: stretch;
+}
+.choices label {
+  padding: 32px;
+  background: var(--blue);
+  border-radius: 24px;
+  cursor: pointer;
+}
+.choices label:has(:checked) {
+  background: var(--sky);
+  color: var(--ink);
+}
+.choices input {
+  margin-bottom: 22px;
+}
+input:is([type='checkbox'], [type='radio']) {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  accent-color: var(--ink);
+}
+.flow .link {
+  display: inline-block;
+  margin: 16px;
+}
+.status:not(:empty) {
+  margin-top: 16px;
+  color: var(--sun);
+  overflow-wrap: anywhere;
+}
+.flow header .wallet-adapter-button {
+  border-radius: 50px;
+  background: var(--blue);
+  font-size: 15px;
+}
+.flow dialog {
+  font-size: 16px;
+  width: min(540px, 92vw);
+}
+.flow dialog > * + * {
+  margin-top: 12px;
+}
+@media (max-width: 720px) {
+  .flow form {
+    width: 90%;
+  }
+  .two,
+  .choices {
+    grid-template-columns: 1fr;
+  }
+  .choices label {
+    padding: 20px;
+  }
+  .choices label p {
+    margin: 10px 0;
+  }
+  .flow header .wallet-adapter-button {
+    padding: 0 12px;
+  }
+  .amount {
+    padding: 30px;
+  }
+  .flow .link {
+    margin: 12px 8px;
+  }
+}
+.receipt {
+  background: var(--cream);
+  color: var(--ink);
+  text-align: center;
+  min-height: 100svh;
+  padding-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.receipt article {
+  background: var(--ink);
+  color: white;
+  margin: 3vw auto;
+  width: min(90%, 1050px);
+  border-radius: 36px;
+  padding: 4vw 5vw;
+  font-size: 15px;
+}
+.receipt h2 {
+  font-size: 32px;
+  color: var(--sun);
+  margin-top: 12px;
+}
+.receipt h3 {
+  margin: 14px 0 4px;
+}
+.receipt .two {
+  border-block: 1px solid var(--blue);
+  padding: 32px 0;
+  margin: 30px 0;
+}
+.receipt .pill:hover {
+  background: var(--sky);
+}
+@media (max-width: 720px) {
+  .receipt article {
+    padding: 28px 16px;
+    border-radius: 22px;
+  }
+  .receipt h2,
+  .receipt h3 {
+    font-size: 24px;
+  }
+  .receipt .two {
+    margin: 18px 0;
+    padding: 18px 0;
+  }
+  .receipt header div {
+    max-width: 50%;
+  }
+}
