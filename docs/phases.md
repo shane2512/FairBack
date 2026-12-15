@@ -1,5 +1,7 @@
 # FairBack Build Phases
 
+Long Tail is a Solana hackathon by CoinGecko API and Superteam. FairBack entered the **Long Tail: Consumer Apps with CoinGecko Data** track on Superteam Earn.
+
 Status update: the owner reports the remaining submission items are complete. Gitleaks scanned all 19 reachable commits and found no leaks; a working-directory scan flagged possible secrets in local environment and generated files. The production pricing key still needs a fresh Devnet payment to verify: the saved payment was no longer available or finalized when checked.
 
 Finish a phase's check before starting the next. Aim to submit by **15 Dec, 6 pm UTC (11:30 pm IST)**, six hours early.

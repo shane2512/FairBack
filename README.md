@@ -6,6 +6,8 @@
 
 FairBack helps sellers refund a Solana payment when the price of SOL has changed. It shows both refund amounts in rupees, sends the seller’s choice back to the original payer, and gives both parties a receipt they can verify.
 
+Built for **Long Tail**, a Solana hackathon by CoinGecko API and Superteam, in the **Long Tail: Consumer Apps with CoinGecko Data** track on Superteam Earn. The track focuses on useful, approachable consumer apps that make meaningful use of CoinGecko data and Solana.
+
 > **Devnet payment, priced at mainnet market rates. No real funds.**<br>
 > Price data by [CoinGecko](https://www.coingecko.com/).
 
@@ -177,6 +179,6 @@ The next priorities are stronger protection against simultaneous refunds, cleare
 
 ## Credits and artwork
 
-Built for the CoinGecko × Superteam Long Tail Consumer Apps track. [Price data by CoinGecko](https://www.coingecko.com/).
+Built for Long Tail: Consumer Apps with CoinGecko Data. [Price data by CoinGecko](https://www.coingecko.com/).
 
 The [graphics renderer](docs/render.py) uses the project’s [shop illustration](public/shop.webp), FairBack mark and Inter Tight. After `npm ci`, run `uv run docs/render.py` to rebuild all three PNGs. The [logo assets](docs/logos/) come from [CoinGecko API](https://docs.coingecko.com/), [SVG Logos](https://icon-sets.iconify.design/logos/) and [Token Branded](https://icon-sets.iconify.design/token-branded/). Third-party marks belong to their respective owners.

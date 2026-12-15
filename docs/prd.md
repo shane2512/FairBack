@@ -1,7 +1,13 @@
 # FairBack PRD
 
 **Paid in crypto, returned fairly.**
-CoinGecko x Superteam Long Tail, Consumer Apps track. Deadline: 15 Dec 2026, 23:59 UTC (16 Dec, 5:29 am IST).
+**Hackathon:** Long Tail, a Solana hackathon by CoinGecko API and Superteam on Superteam Earn.
+
+**Track:** Long Tail: Consumer Apps with CoinGecko Data.
+
+**Deadline:** 15 Dec 2026, 23:59 UTC (16 Dec, 5:29 am IST).
+
+The track calls for a useful consumer app with clear UX, meaningful CoinGecko data and Solana integration. Judges consider usefulness, data use, end-to-end execution, Solana integration, design and demo, with particular attention to people new to crypto.
 
 ## 1. Problem
 A customer pays in a volatile token and later returns the item. The token price has moved, so "refund" can mean the same tokens or the same money value.

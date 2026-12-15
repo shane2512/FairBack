@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "historyId": "a73cd314-e60c-4284-8415-3255e113bec3",
+  "currentRevision": "e298bb14-ab5e-4f11-af67-f5ebdaff0248",
+  "pendingChanges": false,
+  "files": {
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\3d\\3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "assets/inter-tight-latin-ext-wght-normal.woff2": {
+      "hash": "fd9beddaaec644945809da574cf1caf342073c7e4b46a2ea5bd136c8cf1a9eca",
+      "content": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\fd\\fd9beddaaec644945809da574cf1caf342073c7e4b46a2ea5bd136c8cf1a9eca"
+    },
+    "assets/inter-tight-latin-wght-normal.woff2": {
+      "hash": "77fefe8ca19b9f69b5284832c519e0493127c1f091f0a8936884be7721c4e618",
+      "content": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\77\\77fefe8ca19b9f69b5284832c519e0493127c1f091f0a8936884be7721c4e618"
+    },
+    "assets/shop.webp": {
+      "hash": "78a0d02383775aa70d26464821476fe691f6251089cd3f5400f484a719fca15a",
+      "content": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\78\\78a0d02383775aa70d26464821476fe691f6251089cd3f5400f484a719fca15a"
+    },
+    "assets/sol.png": {
+      "hash": "439d5a44ad99c0802e8ad15ddc2913f8530fe211e89debc567bebb1a50854725",
+      "content": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\43\\439d5a44ad99c0802e8ad15ddc2913f8530fe211e89debc567bebb1a50854725"
+    },
+    "assets/usdc.png": {
+      "hash": "a00fd7d65ef02b2409bcfd614cd35aa20731dba344024664b04ddd0b9573f05d",
+      "content": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\a0\\a00fd7d65ef02b2409bcfd614cd35aa20731dba344024664b04ddd0b9573f05d"
+    },
+    "index.html": {
+      "hash": "e35307e6151a2fa0b51c032b1a61d8342dbcf5b3132ffe5a2f996158715eec47",
+      "content": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\e3\\e35307e6151a2fa0b51c032b1a61d8342dbcf5b3132ffe5a2f996158715eec47"
+    },
+    "assets/score.wav": {
+      "hash": "56a32cf608ef1e600a295471b44358081169390ab264e366529bcfd3ca7b4c56",
+      "content": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\56\\56a32cf608ef1e600a295471b44358081169390ab264e366529bcfd3ca7b4c56"
+    }
+  },
+  "revisions": {
+    "7e78f603-95a6-4410-acc5-b4356b03dc7b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797277110739,
+      "endedAt": 1797277110743,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\0e\\0eda4663b9372047bfa26ff709c6098d3df92797bc1cbadc37d495eb3490da13",
+          "after": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\26\\26f5e1c7a02976ba8f9c82bd0c01ecfcf707932ef23646b1d3ca30fa7cbf6865"
+        }
+      }
+    },
+    "e298bb14-ab5e-4f11-af67-f5ebdaff0248": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797277161225,
+      "endedAt": 1797277161228,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\26\\26f5e1c7a02976ba8f9c82bd0c01ecfcf707932ef23646b1d3ca30fa7cbf6865",
+          "after": "C:\\Users\\shane\\.cache\\hyperframes\\history\\a73cd314-e60c-4284-8415-3255e113bec3\\blobs\\e3\\e35307e6151a2fa0b51c032b1a61d8342dbcf5b3132ffe5a2f996158715eec47"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "e298bb14-ab5e-4f11-af67-f5ebdaff0248",
+      "id": "99adbe71-da37-44b9-8824-2351af0ddff4"
+    },
+    "revisions": {
+      "7e78f603-95a6-4410-acc5-b4356b03dc7b": [
+        {
+          "id": "748d4910-eacf-4fde-a9db-e0870d85d201",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797277130992,
+          "contentHash": "40efb63ea1c597ee4a1278f3e96f6e95b80316d2033600fa56013fcd99cb89f6",
+          "revision": "7e78f603-95a6-4410-acc5-b4356b03dc7b",
+          "inputFingerprint": "4f22e01175d19019095fa765f78c0cdd786e7187373bb388de2fa1427b41e935",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "36e3f3a7-3b3b-4a2e-b687-638e02e6a0a9"
+        }
+      ],
+      "e298bb14-ab5e-4f11-af67-f5ebdaff0248": [
+        {
+          "id": "99adbe71-da37-44b9-8824-2351af0ddff4",
+          "scope": "project",
+          "report": "D:\\Coingecko2\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\99adbe71-da37-44b9-8824-2351af0ddff4.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797277178400,
+          "contentHash": "d4ebd3bd9aa70ba3ffaff07e89130a7aa57ca6db678cd75f273d8110cb03697b",
+          "revision": "e298bb14-ab5e-4f11-af67-f5ebdaff0248",
+          "inputFingerprint": "c4f2a30ad78835a610b300cd1b52e7e6b9392664b07b30f86ae9f065a16d26f0",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "9ca10963-f836-4d0c-8537-3e73ba6dc72a",
+        "scope": "project",
+        "report": "D:\\Coingecko2\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\9ca10963-f836-4d0c-8537-3e73ba6dc72a.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797277062818,
+        "contentHash": "b04c823b63e112ad80bd58b25bfb9f732e605c6d5c26ae138621211ee9de84fe",
+        "revision": null,
+        "inputFingerprint": "f548dac5695f700242dd1db6a4f88b33af0c38b835f40aefed20059433884edb",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "36e3f3a7-3b3b-4a2e-b687-638e02e6a0a9",
+      "completedAt": 1797277267502,
+      "output": "D:\\Coingecko2\\brag-output\\master.mp4",
+      "status": "completed",
+      "revision": "e298bb14-ab5e-4f11-af67-f5ebdaff0248"
+    },
+    "retainedRevisions": [
+      "e298bb14-ab5e-4f11-af67-f5ebdaff0248"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
