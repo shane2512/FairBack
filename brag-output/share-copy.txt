@@ -1,9 +1,0 @@
-An AI agent paid me 1 SOL on Solana Devnet. By refund time, it was worth ₹47.55 more.
-
-Would you return 1 SOL or the original rupee value in USDC?
-
-I built FairBack to show sellers both options before they sign.
-
-https://fairback.shinc.tech/
-
-@coingecko_api @superteam
